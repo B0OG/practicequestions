@@ -321,7 +321,7 @@ body.exam-review-mode #app-shell.app-shell,body.exam-result-mode #app-shell.app-
 "use strict";
 const SAMPLE=[];
 const $=id=>document.getElementById(id),STORE="molec-exam3-progress-v1",PREF="molec-exam3-preferences-v1";
-const DEFAULT_CSV_URL=""; // Published CSV of the "Neuro Exam 1 Questions" tab of the "Practice Questions — Master Bank" Sheet
+const DEFAULT_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTfsyVhjufQevSuiPmT7VEHM8skCTwQXEevr3FjicvRKn6CGQbygTkBhOaQSmWzVHXr2V9NpAKfEz5g/pub?gid=1175725526&single=true&output=csv"; // Published CSV of the "Neuro Exam 1 Questions" tab of the "Practice Questions — Master Bank" Sheet
 // The Molec banks were retired on 2026-12-30. STORE and PREF keep their original names so saved progress is not lost.
 let questions=[],progress={},prefs={},session=[],idx=0,draft=null,orderedOptions=[],selectedLectures=new Set(),selectedCats=new Set(),activeUid=null;
 let repeatAnsweredInSession=false;
