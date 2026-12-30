@@ -219,20 +219,6 @@ body.exam-review-mode #app-shell.app-shell,body.exam-result-mode #app-shell.app-
 @media(max-width:570px){.exam-footer .line{gap:5px}.exam-footer button{font-size:.73rem;padding:7px}.exam-finish-panel{padding:18px}}
 
 
-/* Homepage-only Johnny Appleseed image, in Manny's former position. No layout reflow. */
-#home-view{position:relative}
-@media(min-width:1320px){
-  #home-view::after{
-    content:"";
-    position:absolute;
-    left:calc(100% + 22px);
-    top:24px;
-    width:250px;
-    height:328px;
-    background:url("assets/johnny-appleseed.jpg") center/contain no-repeat;
-    pointer-events:none;
-  }
-}
 
 #question-figure{margin:10px 0 14px}
 #question-figure img{display:block;max-width:100%;max-height:220px;width:auto;height:auto;object-fit:contain;border-radius:6px;border:1px solid var(--border)}
