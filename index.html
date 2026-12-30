@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Molec Exam 5 Questions</title>
+<title>Neuro Exam 1 Questions</title>
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--text:#171b24;--muted:#637083;--border:#dce0e7;--accent:#2563eb;--soft:#eff6ff;--good:#146f4a;--bad:#b42336}
@@ -233,16 +233,13 @@ body.exam-review-mode #app-shell.app-shell,body.exam-result-mode #app-shell.app-
     pointer-events:none;
   }
 }
-.killebrew-custom-filter{margin:8px 0 18px;font-size:.95rem}
-.killebrew-custom-filter input{vertical-align:middle}
-#home-killebrew-section{margin-bottom:22px}
 
 #question-figure{margin:10px 0 14px}
 #question-figure img{display:block;max-width:100%;max-height:220px;width:auto;height:auto;object-fit:contain;border-radius:6px;border:1px solid var(--border)}
 #question-figure a{display:inline-block;max-width:100%;text-decoration:none}
 #question-figure small{display:block;color:var(--muted);margin-top:4px}
 </style></head><body><main>
-<header><h1 id="site-title">Molec Exam 5 Questions</h1><div class="auth-actions"><span id="account-status" class="auth-indicator">Guest · Progress on this device</span><button id="account-button" type="button">Sign in</button><button id="theme" aria-label="Toggle dark mode">◐ Dark mode</button></div></header>
+<header><h1 id="site-title">Neuro Exam 1 Questions</h1><div class="auth-actions"><span id="account-status" class="auth-indicator">Guest · Progress on this device</span><button id="account-button" type="button">Sign in</button><button id="theme" aria-label="Toggle dark mode">◐ Dark mode</button></div></header>
 <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-heading">
 <div class="line"><h2 id="auth-heading">Sign in</h2><button id="close-auth" type="button" class="push" aria-label="Close sign-in">✕</button></div>
 <p class="muted">Save your question progress privately and sync it across devices. Guest mode remains available.</p>
@@ -260,10 +257,6 @@ body.exam-review-mode #app-shell.app-shell,body.exam-result-mode #app-shell.app-
 <div id="notice" class="panel">Loading questions…</div>
 <section id="home-view" class="home-panel">
  <div class="home-head"><div><h2>Choose a lecture</h2><p class="muted">Open a lecture or select a question category.</p></div><button class="primary" id="home-builder" type="button">Custom quiz</button></div>
- <section id="home-killebrew-section" class="hidden" aria-label="Killebrew Questions">
-  <div class="home-head"><div><h2>Killebrew Questions</h2><p class="muted">Faculty-provided practice questions, organized separately from lectures.</p></div></div>
-  <div id="home-killebrew" class="home-lectures"></div>
- </section>
  <div id="home-lectures" class="home-lectures"></div></section>
 <div class="app-shell hidden" id="app-shell">
 <aside class="panel sidebar" id="quiz-sidebar" aria-label="Question navigation">
@@ -283,7 +276,6 @@ body.exam-review-mode #app-shell.app-shell,body.exam-result-mode #app-shell.app-
     <div id="categories" class="checks"></div>
   </section>
 </div>
-<div class="killebrew-custom-filter"><label><input type="checkbox" id="killebrew-custom"> Include Killebrew Questions in custom quizzes</label></div>
 <div class="controls">
 <label class="field">Number of questions<select id="count"><option value="all">All available</option><option>10</option><option selected>20</option><option>50</option></select></label>
 <label class="field">Progress filter<select id="filter"><option value="all">All questions</option><option value="unanswered">Unanswered only</option><option value="answered">Answered only</option><option value="wrong">Previously incorrect</option><option value="bookmarked">Bookmarked</option></select></label>
@@ -315,24 +307,22 @@ body.exam-review-mode #app-shell.app-shell,body.exam-result-mode #app-shell.app-
 </section>
 <section id="exam-results" class="exam-finish-panel hidden" aria-labelledby="exam-results-title">
  <h2 id="exam-results-title">Exam complete</h2><div class="exam-score" id="exam-score"></div><p id="exam-score-details" class="muted"></p>
- <div class="line"><button id="exam-review-answers" type="button">Review answers &amp; lecture slides</button><button id="exam-home" class="primary" type="button">Back to homepage</button></div>
+ <div class="line"><button id="exam-review-answers" type="button">Review answers</button><button id="exam-home" class="primary" type="button">Back to homepage</button></div>
 </section>
 </div></div>
 <details class="panel" id="admin-details"><summary><strong>Progress backup and question source</strong></summary>
 <div class="line" style="margin-top:12px"><button id="export">Export progress JSON</button><label style="cursor:pointer"><span style="display:inline-block;padding:9px;border:1px solid var(--border);border-radius:8px">Import progress JSON</span><input type="file" id="import" accept=".json,application/json" style="display:none"></label></div>
 <p class="muted">Progress is stored on this browser for this site. Import/export when changing devices or clearing browser data.</p>
 <label class="field">Published Google Sheets CSV URL<input id="sheeturl" type="url" placeholder="Paste published CSV URL once"></label>
-<div class="line" style="margin-top:8px"><button id="saveurl">Save source and reload</button><button id="clearurl">Use sample questions</button><button id="refresh">Refresh questions</button></div>
+<div class="line" style="margin-top:8px"><button id="saveurl">Save source and reload</button><button id="clearurl">Reset to default source</button><button id="refresh">Refresh questions</button></div>
 <p class="muted">Questions load from the published Google Sheet; the URL field above is a per-device override. Sheet changes may take a few minutes to appear.</p></details>
 </main>
-<script src="./gluconeogenesis-slides.js"></script>
 <script>
 "use strict";
 const SAMPLE=[];
 const $=id=>document.getElementById(id),STORE="molec-exam3-progress-v1",PREF="molec-exam3-preferences-v1";
-const DEFAULT_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQVqt-wLkyzUM4wu0OKWvWxTu6w0oxGnbKKD2BrjeEG9XImyofoY7eRk_gm2qsGqhvcVUGiNAktGvWL/pub?gid=505393799&single=true&output=csv"; // Exam 5 bank: "Exam 5 Questions" tab of the master Sheet (published 2026-11-23)
-// Retired banks: Exam 3 (2026-11-16) ...pub?output=csv ; Exam 4 (2026-11-23) ...pub?gid=1779789318&single=true&output=csv
-// HSS, PCS and OPP banks were removed from this site on 2026-11-23; their CSVs remain in the repo history.
+const DEFAULT_CSV_URL=""; // Published CSV of the "Neuro Exam 1 Questions" tab of the "Practice Questions — Master Bank" Sheet
+// The Molec banks were retired on 2026-12-30. STORE and PREF keep their original names so saved progress is not lost.
 let questions=[],progress={},prefs={},session=[],idx=0,draft=null,orderedOptions=[],selectedLectures=new Set(),selectedCats=new Set(),activeUid=null;
 let repeatAnsweredInSession=false;
 const sessionAnswers=new Map(),sessionOptionOrders=new Map(),sessionCrossouts=new Map(),sessionHighlights=new Map();
@@ -396,23 +386,22 @@ function validate(list){
  });
 }
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const sourceUrl=()=>localStorage.getItem("molec-exam5-csv-url")||DEFAULT_CSV_URL;
+const sourceUrl=()=>localStorage.getItem("neuro-exam1-csv-url")||DEFAULT_CSV_URL;
 // Courses are kept fully separate: each tab has its own question bank, home cards, stats and custom-quiz filters.
-// Exam 5 only: the HSS, PCS and OPP banks were removed on 2026-11-23
-const COURSES={molec:{title:"Molec Exam 5 Questions"}};
-let course="molec";const bank={molec:[]},notices={molec:"Loading questions…"};
+// One exam at a time: change the title here and DEFAULT_CSV_URL above for each new exam.
+const COURSES={current:{title:"Neuro Exam 1 Questions"}};
+let course="current";const bank={current:[]},notices={current:"Loading questions…"};
 function applyCourse(){questions=bank[course];document.title=COURSES[course].title;$("site-title").textContent=COURSES[course].title;$("notice").textContent=notices[course];setupFilters();updateStats()}
-async function load(){const url=sourceUrl();$("sheeturl").value=url;let data=[],message="Exam 5 questions are coming soon.";if(url){try{const u=new URL(url);if(u.protocol!=="https:")throw Error("Source must use HTTPS");const res=await fetch(url,{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const parsed=parseCSV(await res.text());if(!parsed.length)throw Error("Sheet contains no questions");data=parsed;message="Live question bank loaded from Google Sheets."}catch(e){message="Could not load the published Sheet ("+e.message+"). No questions will be shown until the connection works."}}bank.molec=validate(data);notices.molec=message;
+async function load(){const url=sourceUrl();$("sheeturl").value=url;let data=[],message="Neuro Exam 1 questions are coming soon.";if(url){try{const u=new URL(url);if(u.protocol!=="https:")throw Error("Source must use HTTPS");const res=await fetch(url,{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);const parsed=parseCSV(await res.text());if(parsed.length){data=parsed;message="Live question bank loaded from Google Sheets."}}catch(e){message="Could not load the published Sheet ("+e.message+"). No questions will be shown until the connection works."}}bank.current=validate(data);notices.current=message;
  applyCourse()}
-const LECTURE_ORDER=["Basic Principles of Antimicrobial Therapy","Inflammation ILA","Extracellular Matrix ILA","Developmental Genetics ILA","Cellular Responses & Cell Injury","Cell Death & Intracellular Accumulations","T Cell-Mediated Immunity","B Cells & Humoral Immunity","Neoplasia ILA","Hypersensitivity Reactions","Tolerance & Autoimmunity","Vaccines and Immunizations","Cell Wall Synthesis Inhibitors","Cancer Genetics","Multifactorial Inheritance","Protein Synthesis Inhibitors","Nucleic Acid Metabolism Inhibitors","Molecular Biology of Cancer","Tissue Repair"]; // Exam 5 lecture order (course order); append each new Molec lecture name at the end as it is published
-const LECTURE_SPAN={"Inflammation ILA":2,"Neoplasia ILA":2}; // lectures that count as more than one lecture; numbered like "2/3."
+const LECTURE_ORDER=[]; // Neuro Exam 1 lecture order; append each new lecture's exact Sheet name at the end as it is published
+const LECTURE_SPAN={}; // lectures that count as more than one lecture, e.g. {"Name":2}; numbered like "2/3."
 const lectureLabel=name=>{const i=LECTURE_ORDER.indexOf(name);if(i<0)return name;let n=1;for(let k=0;k<i;k++)n+=LECTURE_SPAN[LECTURE_ORDER[k]]||1;const span=LECTURE_SPAN[name]||1;return (span>1?Array.from({length:span},(_,j)=>n+j).join("/"):String(n))+". "+name}; // display only; Sheet labels are unchanged
 const CATEGORY_ORDER=["PIAT Questions","Content Questions (AI)","Intro Questions (AI)","Exam Style Questions (AI)","USMLE Style (AI)","Bits Questions","Faculty Questions","Intro Questions","USMLE AI Questions"];
 const lectureSort=(a,b)=>{const ia=LECTURE_ORDER.indexOf(a),ib=LECTURE_ORDER.indexOf(b);return ia===-1&&ib===-1?a.localeCompare(b):ia===-1?1:ib===-1?-1:ia-ib};
 const categorySort=(a,b)=>{const ia=CATEGORY_ORDER.indexOf(a),ib=CATEGORY_ORDER.indexOf(b);return ia===-1&&ib===-1?a.localeCompare(b):ia===-1?1:ib===-1?-1:ia-ib};
-function setupFilters(){const allLect=[...new Set(questions.map(q=>q.lecture))].sort(lectureSort),allCats=[...new Set(questions.map(q=>q.category))].sort(categorySort);const initialize=()=>{selectedLectures=new Set(allLect);selectedCats=new Set(allCats)};if(!prefs.filtersInitialized){initialize();prefs.filtersInitialized=true;savePrefs()}else{const oldLect=new Set(selectedLectures),oldCats=new Set(selectedCats);allLect.forEach(l=>{if(!oldLect.has(l)&&!prefs.excludedLectures?.includes(l))selectedLectures.add(l)});allCats.forEach(c=>{if(!oldCats.has(c)&&!prefs.excludedCats?.includes(c))selectedCats.add(c)});selectedLectures=new Set([...selectedLectures].filter(l=>allLect.includes(l)));selectedCats=new Set([...selectedCats].filter(c=>allCats.includes(c)))}drawChecks("lectures",allLect.filter(l=>l!=="Killebrew Questions"),selectedLectures,"excludedLectures");
-drawChecks("categories",allCats.filter(c=>c!=="Killebrew Questions"),selectedCats,"excludedCats");
-$("killebrew-custom").checked=selectedLectures.has("Killebrew Questions")&&selectedCats.has("Killebrew Questions");
+function setupFilters(){const allLect=[...new Set(questions.map(q=>q.lecture))].sort(lectureSort),allCats=[...new Set(questions.map(q=>q.category))].sort(categorySort);const initialize=()=>{selectedLectures=new Set(allLect);selectedCats=new Set(allCats)};if(!prefs.filtersInitialized){initialize();prefs.filtersInitialized=true;savePrefs()}else{const oldLect=new Set(selectedLectures),oldCats=new Set(selectedCats);allLect.forEach(l=>{if(!oldLect.has(l)&&!prefs.excludedLectures?.includes(l))selectedLectures.add(l)});allCats.forEach(c=>{if(!oldCats.has(c)&&!prefs.excludedCats?.includes(c))selectedCats.add(c)});selectedLectures=new Set([...selectedLectures].filter(l=>allLect.includes(l)));selectedCats=new Set([...selectedCats].filter(c=>allCats.includes(c)))}drawChecks("lectures",allLect,selectedLectures,"excludedLectures");
+drawChecks("categories",allCats,selectedCats,"excludedCats");
 updateMatch()}
 function drawChecks(id,items,set,key){const wrap=$(id);wrap.replaceChildren();items.forEach(x=>{const label=document.createElement("label"),input=document.createElement("input"),text=document.createElement("span");input.type="checkbox";input.checked=set.has(x);input.onchange=()=>{input.checked?set.add(x):set.delete(x);prefs[key]=items.filter(v=>!set.has(v));savePrefs();updateMatch()};text.textContent=id==="lectures"?lectureLabel(x):x;label.append(input,text);wrap.append(label)})}
 // Grade MCQ responses against the latest answer key, not a cached Boolean from an older key.
@@ -424,31 +413,9 @@ function answerIsCorrect(q,attempt){
 function matches(){return questions.filter(q=>selectedLectures.has(q.lecture)&&selectedCats.has(q.category)&&($("filter").value==="all"||($("filter").value==="unanswered"&&!progress[q.id]?.attempts?.length)||($("filter").value==="answered"&&!!progress[q.id]?.attempts?.length)||($("filter").value==="wrong"&&progress[q.id]?.attempts?.some(a=>!answerIsCorrect(q,a)))||($("filter").value==="bookmarked"&&progress[q.id]?.bookmark)))}
 function updateMatch(){$("match").textContent=matches().length+" matching questions";$("start").disabled=!matches().length}
 function buildHome(){
- const special=questions.filter(q=>q.lecture==="Killebrew Questions");
- const homeSpecial=$("home-killebrew"),section=$("home-killebrew-section");homeSpecial.replaceChildren();
- section.classList.toggle("hidden",!special.length);
- if(special.length){
-  const card=document.createElement("article");card.className="lecture-card";
-  const head=document.createElement("div");head.className="lecture-head";
-  const left=document.createElement("div"),title=document.createElement("h3"),sub=document.createElement("p"),count=document.createElement("span");
-  title.textContent="Killebrew Practice Bank";sub.className="muted";
-  sub.textContent=special.filter(q=>progress[q.id]?.attempts?.length).length+" of "+special.length+" completed";
-  count.className="lecture-count";count.textContent=special.length+" questions";
-  left.append(title,sub);head.append(left,count);card.append(head);
-  const addLink=(label,list,main)=>{
-   const btn=document.createElement("button");btn.className="lecture-link"+(main?" first":"");btn.type="button";
-   const t=document.createElement("span"),n=document.createElement("small");t.textContent=label;n.textContent=list.length;
-   btn.append(t,n);btn.onclick=()=>launchQuiz(list,"Killebrew Questions — "+label,false,"home");card.append(btn);
-  };
-  addLink("All Killebrew Questions",special,true);
-  for(const topic of ["Metabolic Fuels, Fed & Fasting I & II","TCA Cycle","Gluconeogenesis","Ox Phos & Mitochondrial Function"]){
-   const group=special.filter(q=>q.section===topic);if(group.length)addLink(topic,group,false);
-  }
-  homeSpecial.append(card);
- }
  const wrap=$("home-lectures");wrap.replaceChildren();
- const names=[...new Set(questions.filter(q=>q.lecture!=="Killebrew Questions").map(q=>q.lecture))].sort(lectureSort);
- if(!names.length){const p=document.createElement("p");p.className="muted";p.textContent=sourceUrl()?"No questions available. Check the Google Sheet connection.":"No Exam 5 questions yet — check back soon.";wrap.append(p);return}
+ const names=[...new Set(questions.map(q=>q.lecture))].sort(lectureSort);
+ if(!names.length){const p=document.createElement("p");p.className="muted";p.textContent="No Neuro Exam 1 questions yet. Check back soon.";wrap.append(p);return}
  for(const name of names){
   const all=questions.filter(q=>q.lecture===name),card=document.createElement("article");card.className="lecture-card";
   const head=document.createElement("div");head.className="lecture-head";
@@ -528,14 +495,6 @@ $("lect-all").onclick=()=>{selectedLectures=new Set(questions.map(q=>q.lecture))
 $("lect-none").onclick=()=>{selectedLectures.clear();prefs.excludedLectures=[...new Set(questions.map(q=>q.lecture))];savePrefs();setupFilters()};
 $("cat-all").onclick=()=>{selectedCats=new Set(questions.map(q=>q.category));prefs.excludedCats=[];savePrefs();setupFilters()};
 $("cat-none").onclick=()=>{selectedCats.clear();prefs.excludedCats=[...new Set(questions.map(q=>q.category))];savePrefs();setupFilters()};
-$("killebrew-custom").onchange=()=>{
- const on=$("killebrew-custom").checked;
- for(const [v,set,k] of [["Killebrew Questions",selectedLectures,"excludedLectures"],["Killebrew Questions",selectedCats,"excludedCats"]]){
-  if(on)set.add(v);else set.delete(v);
-  prefs[k]=[...new Set(questions.map(q=>k==="excludedLectures"?q.lecture:q.category))].filter(x=>!set.has(x));
- }
- savePrefs();updateMatch();
-};
 $("start").onclick=()=>launchQuiz(matches(),"Custom quiz",true,"builder");
 $("back").onclick=backToOrigin;
 $("prev").onclick=()=>{if(idx>0){idx--;render()}};
@@ -664,7 +623,7 @@ function render(){
  renderHighlightedPrompt(q);
  const figure=$("question-figure");figure.replaceChildren();
  const imgPath=q.question_image_url||"";
- const allowed=/^assets\/killebrew-[a-z0-9-]+\.png$/.test(imgPath);
+ const allowed=/^assets\/questions\/[a-z0-9-]+\.(png|jpg|webp)$/.test(imgPath);
  figure.classList.toggle("hidden",!allowed);
  if(allowed){
   const link=document.createElement("a");link.href=imgPath;link.target="_blank";link.rel="noopener noreferrer";link.title="Open full-size question diagram";
@@ -714,7 +673,7 @@ function render(){
  $("next").textContent=idx===session.length-1?(examMode&&!examSubmitted?"Review & submit":"Finish"):"Next →";
  $("progressbar").style.width=((idx+1)/session.length*100)+"%";
  $("question-status").textContent=examMode?
-  (examSubmitted?"Exam submitted — review answers and lecture slides.":pending?"Answer selected — not submitted.":"Select an answer. Your exam will be graded at the end."):
+  (examSubmitted?"Exam submitted — review answers.":pending?"Answer selected — not submitted.":"Select an answer. Your exam will be graded at the end."):
   (attempted?"Answered — review the explanation or retry.":pending?"Answer selected — press Submit answer.":"Select an option, then submit your answer.");
  renderToc();requestAnimationFrame(fitQuestion);
 }
@@ -753,7 +712,6 @@ function showFeedback(q){
   warning.textContent="Answer key discrepancy: "+displayAwareExplanation(q.faculty_key_note,q);
   $("feedback").append(warning);
  }
- window.GlucoSlides?.append(q,$("feedback"),()=>Boolean(activeUid));
  if(recall){
    $("reveal").classList.add("hidden");$("recall-rating").classList.add("hidden");
  }else{
@@ -802,10 +760,10 @@ $("retry").onclick=()=>{
  render();
 };
 $("bookmark").onclick=()=>{const q=session[idx],rec=progress[q.id]||{attempts:[],bookmark:false};rec.bookmark=!rec.bookmark;progress[q.id]=rec;save(q.id);render()};
-$("export").onclick=()=>{const blob=new Blob([JSON.stringify({schema:1,exported:new Date().toISOString(),progress},null,2)],{type:"application/json"}),link=document.createElement("a"),url=URL.createObjectURL(blob);link.href=url;link.download="molec-exam3-progress.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify({schema:1,exported:new Date().toISOString(),progress},null,2)],{type:"application/json"}),link=document.createElement("a"),url=URL.createObjectURL(blob);link.href=url;link.download="practice-questions-progress.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $("import").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.progress||typeof data.progress!=="object"||Array.isArray(data.progress))throw Error("Invalid backup");if(!confirm("Import this backup? Existing progress for matching questions will be replaced."))return;progress={...progress,...data.progress};save();updateStats();updateMatch();alert("Progress imported")}catch(err){alert("Could not import: "+err.message)}e.target.value=""};
-$("saveurl").onclick=()=>{const val=$("sheeturl").value.trim();if(val){try{const u=new URL(val);if(u.protocol!=="https:")throw Error()}catch{alert("Enter a valid HTTPS CSV URL");return}}localStorage.setItem("molec-exam5-csv-url",val);load()};
-$("clearurl").onclick=()=>{localStorage.removeItem("molec-exam5-csv-url");load()};
+$("saveurl").onclick=()=>{const val=$("sheeturl").value.trim();if(val){try{const u=new URL(val);if(u.protocol!=="https:")throw Error()}catch{alert("Enter a valid HTTPS CSV URL");return}}localStorage.setItem("neuro-exam1-csv-url",val);load()};
+$("clearurl").onclick=()=>{localStorage.removeItem("neuro-exam1-csv-url");load()};
 $("refresh").onclick=load;
 load();
 </script>
