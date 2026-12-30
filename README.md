@@ -1,37 +1,34 @@
-# MolecExam3 Questions
+# Practice Questions
 
-Minimal lecture-organized question bank for Molecular Medicine **Exam 5**, supporting multiple-choice and fill-in-the-blank recall. (The repository name still says Exam 3; the site now serves Exam 5 only.)
+Minimal lecture-organized question bank, currently serving **Neuro Exam 1**. One exam is shown at a time.
 
-## One-time setup
+## Question source
 
-1. Open the [master Google Sheet](https://docs.google.com/spreadsheets/d/13fqa2rBEcpVLRnJQvZAXbMMwyqkjz2NflTG3HeN15PI/edit).
-2. In Google Sheets choose **File → Share → Publish to web**. The whole document is published, so each tab is reachable as CSV by its `gid`.
-3. The site's built-in Google Sheets CSV source is configured in `index.html` (`DEFAULT_CSV_URL`, repointed to the **Exam 5 Questions** tab on Nov 23, 2026). Refreshing the site loads the current published questions.
-4. On GitHub navigate to **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then save.
-5. Visit your Pages URL and verify questions and progress. Test appending a new question in Google Sheets.
+Questions live in the [Practice Questions — Master Bank](https://docs.google.com/spreadsheets/d/1gi5dqdqHy3FZTa2bzkwtidwMKRa4peSQHvjw9KU2tBk/edit) Google Sheet, one tab per exam (`Neuro Exam 1 Questions`). The Sheet is published with **File → Share → Publish to web → Entire document**, and `DEFAULT_CSV_URL` in `index.html` points at the current tab's published CSV.
 
-## Scope
-
-The site serves **Exam 5 Molecular Medicine questions only**. The HSS, PCS and OPP course tabs and their CSV files were removed on Nov 23, 2026, and the Exam 3 and Exam 4 banks are retired (their published-CSV URLs are kept as comments in `index.html`). Progress for retired questions stays in localStorage keyed by question ID; it is simply not shown.
+GitHub Pages deploys from **main**, root folder.
 
 ## Updating questions
 
-Add verified questions directly to the connected Google Sheet (the `Exam 5 Questions` tab). Every question has an immutable ID, and the site loads the latest published CSV when opened or refreshed (Google publication updates may take a few minutes).
+Append rows to the current exam's tab. The site loads the published CSV on open or refresh; Google can take a few minutes to update it.
 
-Columns: `id, lecture, category, source, question, A, B, C, D, E, correct, explanation, status, version, updated_at, type, answer, section, reference, faculty_key_note, source_page`.
+Columns: `id, lecture, category, source, question, A, B, C, D, E, correct, explanation, status, version, updated_at, type, answer, section, reference, faculty_key_note, source_page, F, G, H, question_image_url`.
 
-- `type=mcq`: use original question choices (two to five choices), and `correct` is the letter of the answer.
-- `type=recall`: keep the original fill-in-the-blank stem and put faculty-key answers in `answer`; no answer options or `correct` letter needed. The student reveals the answer, then self-marks correct or missed.
-- The `Lectures` tab is the human-readable catalog. `LECTURE_ORDER` in `index.html` sets the display order; any lecture not listed there is sorted alphabetically after the listed ones.
-- Exam 5 (Nov 23, 2026): Basic Principles of Antimicrobial Therapy, Extracellular Matrix ILA, Developmental Genetics ILA and Inflammation ILA, with `Intro Questions (AI)`, `Exam Style Questions (AI)` and faculty `Bits Questions`.
+- `id` is permanent: progress is keyed by it. Never change or reuse one.
+- `type=mcq` with two to eight choices; `correct` is the letter of the answer. Only multiple-choice questions are shown.
+- `status=inactive` hides a question.
+- `question_image_url` may name an image in this repository: `assets/questions/<name>.png` (lowercase letters, digits and hyphens; also jpg or webp).
+- The `Lectures` tab is the human-readable catalog. `LECTURE_ORDER` in `index.html` sets the order and numbering; append each new lecture's exact name.
 
-Question types/categories are discovered from the Sheet automatically. Keep IDs unchanged when revising existing questions to preserve progress. Use `status=inactive` to hide withdrawn questions.
+## Switching to a new exam
+
+Add a tab with the same header, then in `index.html` update the titles, the "coming soon" and "no questions yet" messages, `DEFAULT_CSV_URL`, `LECTURE_ORDER`, `LECTURE_SPAN` and the `neuro-exam1-csv-url` key. Leave `STORE`, `PREF` and `firebase-config.js` alone: they hold saved progress and logins.
 
 ## Progress and privacy
 
 Progress is saved in browser localStorage, by question ID. Different browsers and devices do not automatically sync. Export a JSON backup before clearing browser data or changing devices. First-attempt accuracy is preserved through retries.
 
-The repository and published Sheet content are public. No starter/demo questions remain. If the Google Sheet cannot load, the site displays a connection error rather than substitute test questions.
+The repository and published Sheet content are public. If the Google Sheet cannot load, the site displays a connection error rather than substitute test questions.
 
 ## Student login (Firebase) — one-time setup
 
